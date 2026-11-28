@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/jos%C3%A9-luciano-mej%C3%ADa-arias-a35806383/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
   <a href="https://instagram.com/lucianomejia17"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"></a>
-  <a href="https://lucianomejia.github.io/mi-pizarra/"><img alt="Mis apps" src="https://img.shields.io/badge/Mis%20apps-0071E3?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+  <a href="https://lucianomejia.github.io/mis-apps/"><img alt="Mis apps" src="https://img.shields.io/badge/Mis%20apps-0071E3?style=for-the-badge&logo=githubpages&logoColor=white"></a>
 </p>
 
 ## Sobre mí
