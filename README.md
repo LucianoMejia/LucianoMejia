@@ -1,4 +1,4 @@
-<h1 align="center">Hola, soy Luciano 👋</h1>
+<a href="#proyectos-destacados"><img src="header.svg" alt="Hola 👋, soy Luciano Mejía · Agro, software e IoT" width="100%"></a>
 
 <p align="center">
   🌱 Estudiante de <b>Ingeniería Agrícola</b> en la Universidad Nacional de Colombia · 🖥️ <b>Técnico en Sistemas</b><br>
@@ -57,4 +57,6 @@ Me gusta construir herramientas útiles y dejarlas gratis para quien las necesit
 
 ---
 
-<p align="center"><b>En este perfil amamos el código libre</b> 💙</p>
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=20&duration=3000&pause=1000&color=0071E3&center=true&vCenter=true&width=480&lines=En+este+perfil+amamos+el+c%C3%B3digo+libre;Gracias+por+pasar+%F0%9F%92%99" alt="En este perfil amamos el código libre">
+</p>

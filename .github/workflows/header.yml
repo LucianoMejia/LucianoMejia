@@ -1,0 +1,28 @@
+# Regenera header.svg cada hora según la hora de Colombia
+# (amanecer, día, atardecer o noche). Solo hace commit cuando cambia.
+name: Header según la hora
+
+on:
+  schedule:
+    - cron: '7 * * * *'   # cada hora, al minuto 7
+  workflow_dispatch:       # botón para correrlo a mano en la pestaña Actions
+
+permissions:
+  contents: write
+
+jobs:
+  header:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar header.svg
+        run: node header.js
+      - name: Guardar si cambió
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add header.svg
+          git diff --cached --quiet || (git commit -m "chore: header según la hora" && git push)
