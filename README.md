@@ -29,6 +29,7 @@ Me gusta construir herramientas útiles y dejarlas gratis para quien las necesit
 
 | Proyecto | Qué hace | Pruébalo |
 |---|---|---|
+| 💈 **[Whupie](https://whupie.net)** | Reservas, fila en vivo y caja para barberías, salones, spas y más. | [Abrir](https://whupie.net) |
 | ✏️ **[Mi Pizarra](https://github.com/LucianoMejia/mi-pizarra)** | Pizarra digital para clases y tutorías: lápices, resaltadores, gráficas tipo GeoGebra, regla y compás, PDF. | [Abrir](https://lucianomejia.github.io/mi-pizarra/) |
 | 🔳 **[Mi QR](https://github.com/LucianoMejia/mi-qr)** | Códigos QR permanentes con tus colores, formas y tu logo. No caducan y se instala como app. | [Abrir](https://lucianomejia.github.io/mi-qr/) |
 | 🗓️ **[Mi Horario](https://github.com/LucianoMejia/mi-horario)** | Arma tu horario antes de matricularte, compara secciones que se cruzan y mueve las clases en un lienzo. | [Abrir](https://lucianomejia.github.io/mi-horario/) |
