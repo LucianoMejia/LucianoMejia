@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-/* Genera los dos banners del perfil (pixel art animado):
-     header-dia.svg    → se muestra con el tema claro de GitHub
-     header-noche.svg  → se muestra con el tema oscuro
-   El README elige cuál mostrar con <picture>, así que no depende de la hora
-   ni de ninguna acción programada. Uso: node header.js */
+/* Genera header-dia.svg, el banner del perfil (pixel art animado).
+   Es siempre la escena de día, igual con el tema claro y el oscuro de GitHub.
+   Uso: node header.js
+   Las otras escenas siguen en PAL: generar('noche'), 'amanecer' o 'atardecer'. */
 const fs = require('fs');
 
 const W = 250, H = 75, S = 8;          // lienzo en "píxeles" y escala (250×75 → 2000×600)
@@ -198,4 +197,4 @@ fs.writeFileSync(`header-${phase}.svg`, svg);
 console.log(`header-${phase}.svg (${Math.round(svg.length / 1024)} KB)`);
 }
 
-['dia', 'noche'].forEach(generar);
+generar('dia');

@@ -1,8 +1,5 @@
 <a href="#proyectos-destacados">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="header-noche.svg">
-    <img src="header-dia.svg" alt="Hola 👋, soy Luciano Mejía · Agro, software e IoT" width="100%">
-  </picture>
+  <img src="header-dia.svg" alt="Hola 👋, soy Luciano Mejía · Agro, software e IoT" width="100%">
 </a>
 
 <p align="center">
