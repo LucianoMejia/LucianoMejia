@@ -1,21 +1,14 @@
 #!/usr/bin/env node
-/* Genera header.svg (pixel art animado) según la hora de Colombia.
-   Uso: node header.js            → hora actual en America/Bogota
-        node header.js 21         → fuerza una hora (0-23), útil para probar
-   Lo corre cada hora la acción .github/workflows/header.yml. */
+/* Genera los dos banners del perfil (pixel art animado):
+     header-dia.svg    → se muestra con el tema claro de GitHub
+     header-noche.svg  → se muestra con el tema oscuro
+   El README elige cuál mostrar con <picture>, así que no depende de la hora
+   ni de ninguna acción programada. Uso: node header.js */
 const fs = require('fs');
 
 const W = 250, H = 75, S = 8;          // lienzo en "píxeles" y escala (250×75 → 2000×600)
-const argHour = process.argv[2];
-const hour = argHour !== undefined
-  ? Number(argHour) % 24
-  : Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Bogota' }).format(new Date()));
 
-const phase = hour >= 5 && hour < 8 ? 'amanecer'
-  : hour >= 8 && hour < 17 ? 'dia'
-  : hour >= 17 && hour < 20 ? 'atardecer'
-  : 'noche';
-
+function generar(phase) {
 const PAL = {
   amanecer: {
     sky: ['#3B3A7A', '#5E4C99', '#9C6BB0', '#D98BA8', '#F4A99A', '#FAC59A', '#FDE0A8', '#FFF0C8'],
@@ -136,8 +129,8 @@ for (let k = 0; k < PAL.stars; k++) {
 // nubes que pasan
 if (PAL.clouds) {
   const cloud = (cx, cy) => `<g fill="${PAL.clouds}"><rect x="${cx}" y="${cy}" width="14" height="2"/><rect x="${cx + 3}" y="${cy - 2}" width="7" height="2"/><rect x="${cx + 9}" y="${cy - 1}" width="4" height="1"/><rect x="${cx - 2}" y="${cy + 2}" width="18" height="1" opacity=".7"/></g>`;
-  [[0, 10, 70], [1, 20, 95], [2, 6, 120]].forEach(([n, y, dur]) => {
-    anim += `<g class="drift" style="animation-duration:${dur}s;animation-delay:-${n * dur / 3}s">${cloud(0, y)}</g>`;
+  [[0, 10, 70], [1, 13, 95], [2, 6, 120]].forEach(([n, y, dur]) => {
+    anim += `<g class="drift${y > 6 ? ' baja' : ''}" style="animation-duration:${dur}s;animation-delay:-${n * dur / 3}s">${cloud(0, y)}</g>`;
   });
 }
 // neblina del amanecer
@@ -164,7 +157,7 @@ anim += `<rect class="led" x="${bx0 + 10}" y="${by0 + 1}" width="1" height="1" f
 
 /* ---------- Texto ---------- */
 const font = `-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif`;
-const saludo = { amanecer: 'Buenos días 🌅, soy', dia: 'Hola 👋, soy', atardecer: 'Buenas tardes 🌇, soy', noche: 'Buenas noches 🌙, soy' }[phase];
+const saludo = 'Hola 👋, soy';
 const textBlock = (dx, dy, fill) => `
   <text x="${88 + dx}" y="${200 + dy}" font-family="${font}" font-size="68" font-weight="500" fill="${fill}">${saludo}</text>
   <text x="${80 + dx}" y="${318 + dy}" font-family="${font}" font-size="118" font-weight="800" letter-spacing="-3" fill="${fill}">Luciano Mejía</text>
@@ -189,15 +182,20 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * S}" height="${
   @keyframes wifi{0%{opacity:0}10%,70%{opacity:1}80%,100%{opacity:0}}
   .led{animation:led 1.2s steps(1) infinite}
   @keyframes led{50%{opacity:.1}}
+  /* En pantallas pequeñas el texto crece para que se pueda leer */
+  @media (max-width:600px){.txt{transform:translate(-32px,-128px) scale(1.5)}.baja{display:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}.w0,.w1,.w2{opacity:1}}
 </style>
 <g transform="scale(${S})" shape-rendering="crispEdges">${base}${anim}</g>
 <defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
 <rect x="0" y="0" width="${W * S * 0.6}" height="${50 * S}" fill="url(#fade)"/>
-${textBlock(0, 6, PAL.shadow)}
-${textBlock(0, 0, PAL.text)}
+<g class="txt">${textBlock(0, 6, PAL.shadow)}
+${textBlock(0, 0, PAL.text)}</g>
 </svg>
 `;
 
-fs.writeFileSync('header.svg', svg);
-console.log(`header.svg → ${phase} (hora ${hour}:00 en Colombia, ${Math.round(svg.length / 1024)} KB)`);
+fs.writeFileSync(`header-${phase}.svg`, svg);
+console.log(`header-${phase}.svg (${Math.round(svg.length / 1024)} KB)`);
+}
+
+['dia', 'noche'].forEach(generar);

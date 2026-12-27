@@ -1,4 +1,9 @@
-<a href="#proyectos-destacados"><img src="header.svg" alt="Hola 👋, soy Luciano Mejía · Agro, software e IoT" width="100%"></a>
+<a href="#proyectos-destacados">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="header-noche.svg">
+    <img src="header-dia.svg" alt="Hola 👋, soy Luciano Mejía · Agro, software e IoT" width="100%">
+  </picture>
+</a>
 
 <p align="center">
   🌱 Estudiante de <b>Ingeniería Agrícola</b> en la Universidad Nacional de Colombia · 🖥️ <b>Técnico en Sistemas</b><br>
@@ -27,6 +32,10 @@ Me gusta construir herramientas útiles y dejarlas gratis para quien las necesit
 | ✏️ **[Mi Pizarra](https://github.com/LucianoMejia/mi-pizarra)** | Pizarra digital para clases y tutorías: lápices, resaltadores, gráficas tipo GeoGebra, regla y compás, PDF. | [Abrir](https://lucianomejia.github.io/mi-pizarra/) |
 | 🔳 **[Mi QR](https://github.com/LucianoMejia/mi-qr)** | Códigos QR permanentes con tus colores, formas y tu logo. No caducan y se instala como app. | [Abrir](https://lucianomejia.github.io/mi-qr/) |
 | 🗓️ **[Mi Horario](https://github.com/LucianoMejia/mi-horario)** | Arma tu horario antes de matricularte, compara secciones que se cruzan y mueve las clases en un lienzo. | [Abrir](https://lucianomejia.github.io/mi-horario/) |
+| 🧮 **[Mi Matriz](https://github.com/LucianoMejia/mi-matriz)** | Calculadora de matrices: determinantes, inversas, Gauss-Jordan y sistemas, con fracciones exactas y paso a paso. | [Abrir](https://lucianomejia.github.io/mi-matriz/) |
+| 🌾 **[Mi Cultivo](https://github.com/LucianoMejia/mi-cultivo)** | Monitoreo de cultivos con imágenes satelitales, clima y fotos de dron: NDVI, zonas atípicas y riego. | [Abrir](https://lucianomejia.github.io/mi-cultivo/) |
+| 💰 **[Mis cuentas](https://github.com/LucianoMejia/mis-cuentas)** | Tus ingresos y gastos, claros y seguros. | [Abrir](https://lucianomejia.github.io/mis-cuentas/) |
+| ✅ **[Mis pendientes](https://github.com/LucianoMejia/mis-pendientes)** | Tus tareas y recordatorios, para que no se te olvide nada. | [Abrir](https://lucianomejia.github.io/mis-pendientes/) |
 | 📐 **[Estática desde cero](https://github.com/LucianoMejia/estatica-desde-cero)** | Curso de estática con 10 módulos, ejercicios con DCL, formulario y videos. | [Ver repo](https://github.com/LucianoMejia/estatica-desde-cero) |
 
 ## Habilidades
